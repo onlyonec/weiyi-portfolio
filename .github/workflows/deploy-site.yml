@@ -5,7 +5,7 @@ on:
     branches: [main]
     paths:
       - apps/welcome/**
-      - apps/pitch/**
+      - apps/goalgrid/**
       - apps/workshop/**
       - scripts/**
       - .github/workflows/deploy-site.yml
@@ -32,10 +32,10 @@ jobs:
       - name: Build welcome page
         run: echo "Welcome page is static — no build needed"
 
-      - name: Build pitch app
+      - name: Build GoalGrid app
         run: |
-          if [ -f apps/pitch/package.json ]; then
-            bun run --cwd apps/pitch build 2>&1
+          if [ -f apps/goalgrid/package.json ]; then
+            bun run --cwd apps/goalgrid build 2>&1
           fi
 
       - name: Build workshop app (if present)
