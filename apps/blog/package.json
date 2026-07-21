@@ -1,0 +1,15 @@
+{
+  "name": "@minosense/blog",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "rsbuild dev",
+    "build": "rsbuild build",
+    "preview": "rsbuild preview"
+  },
+  "dependencies": {
+    "@minosense/build-config": "*",
+    "@minosense/ui": "*"
+  }
+}

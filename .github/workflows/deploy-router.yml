@@ -1,0 +1,30 @@
+name: Deploy Router Worker
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - router/**
+      - .github/workflows/deploy-router.yml
+
+concurrency:
+  group: deploy-router
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: yarn
+      - run: yarn install --frozen-lockfile
+      # wrangler bundles the TypeScript at deploy time — no explicit build step needed
+      - uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          workingDirectory: router
+          command: deploy

@@ -1,0 +1,11 @@
+{
+  // Host shell Worker — serves the SPA document for all client routes.
+  // SPA fallback: any unmatched path returns index.html with 200 OK so React Router
+  // handles routing client-side.
+  "name": "minosense-host",
+  "compatibility_date": "2025-04-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "single-page-application"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "types": ["@cloudflare/workers-types"],
+    // Workers runtime — no browser globals
+    "lib": ["ES2020"]
+  },
+  "include": ["src"]
+}

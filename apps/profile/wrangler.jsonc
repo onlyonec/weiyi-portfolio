@@ -1,0 +1,10 @@
+{
+  // Profile remote Worker — serves MF manifest and chunks under /remotes/profile/*.
+  // The Router Worker strips the prefix before forwarding, so this Worker sees /mf-manifest.json
+  // and /static/... paths as if they were at its root.
+  "name": "minosense-profile",
+  "compatibility_date": "2025-04-01",
+  "assets": {
+    "directory": "./dist"
+  }
+}

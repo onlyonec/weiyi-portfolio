@@ -1,0 +1,21 @@
+{
+  // Router Worker — same-origin asset dispatcher for Module Federation remotes.
+  //
+  // Dispatches /remotes/<name>/* requests to the owning remote Worker via service
+  // bindings (prefix is stripped before forwarding). All other requests — including
+  // every document/navigation request — fall through to the Host shell Worker, which
+  // serves the SPA index.html via its not_found_handling: single-page-application setting.
+  //
+  // Service bindings make all remote chunks appear same-origin from the browser's
+  // perspective, so the MF runtime loads manifests/chunks without CORS headers.
+  "name": "minosense-router",
+  "compatibility_date": "2025-04-01",
+  "main": "./src/index.ts",
+  "routes": [{ "pattern": "minosense.com/*", "custom_domain": true }],
+  "services": [
+    { "binding": "HOST", "service": "minosense-host" },
+    { "binding": "PROFILE", "service": "minosense-profile" },
+    { "binding": "CASE_STUDIES", "service": "minosense-case-studies" },
+    { "binding": "BLOG", "service": "minosense-blog" }
+  ]
+}

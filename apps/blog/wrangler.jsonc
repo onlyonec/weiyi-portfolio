@@ -1,0 +1,8 @@
+{
+  // Blog remote Worker — serves MF manifest and chunks under /remotes/blog/*.
+  "name": "minosense-blog",
+  "compatibility_date": "2025-04-01",
+  "assets": {
+    "directory": "./dist"
+  }
+}

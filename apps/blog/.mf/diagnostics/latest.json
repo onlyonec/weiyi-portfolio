@@ -1,0 +1,10 @@
+{
+  "latestErrorEvent": {
+    "code": "TYPE-001",
+    "message": "Failed to generate type declaration. Execute the below cmd to reproduce and fix the error. #TYPE-001\nargs: {\"cmd\":\"yarn tsc --project /home/onlyone/projects/weiyi-portfolio/apps/blog/node_modules/.federation/tsconfig.6fbdececbb13698ef2564efa289fc40b.json\"}\nView the docs to see how to solve: https://module-federation.io/guide/troubleshooting/type#type-001",
+    "args": {
+      "cmd": "yarn tsc --project /home/onlyone/projects/weiyi-portfolio/apps/blog/node_modules/.federation/tsconfig.6fbdececbb13698ef2564efa289fc40b.json"
+    },
+    "timestamp": 1781365755690
+  }
+}

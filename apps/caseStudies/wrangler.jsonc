@@ -1,0 +1,8 @@
+{
+  // Case Studies remote Worker — serves MF manifest and chunks under /remotes/case-studies/*.
+  "name": "minosense-case-studies",
+  "compatibility_date": "2025-04-01",
+  "assets": {
+    "directory": "./dist"
+  }
+}
