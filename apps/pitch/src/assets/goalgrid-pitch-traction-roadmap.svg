@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 520">
+  <title>GoalGrid Traction &amp; 18-Month Roadmap</title>
+  <desc>An illustrative timeline: implemented GoalGrid capabilities today, then a paid family launch, coach seats, and a school pilot over eighteen months, with a clear current-state marker.</desc>
+
+  <defs>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap');
+      text { font-family: 'JetBrains Mono', 'SF Mono', 'Cascadia Code', monospace; }
+      .line     { stroke:#cbd5e1 }
+      .doneln   { stroke:#0d9488 }
+      .node     { fill:#f8fafc; stroke:#cbd5e1 }
+      .nodenow  { fill:#0d9488; stroke:#0f766e }
+      .nodenowt { fill:#ffffff }
+      .card     { fill:#f8fafc; stroke:#e2e8f0 }
+      .cardnow  { fill:rgba(13,148,136,0.10); stroke:#5eead4 }
+      .h        { fill:#0f172a }
+      .b        { fill:#475569 }
+      .mo       { fill:#64748b }
+      .nowpill  { fill:#0d9488 }
+      .nowpillt { fill:#ffffff }
+      .tag      { fill:#fef3c7; stroke:#fcd34d }
+      .tagtx    { fill:#92400e }
+      @media (prefers-color-scheme: dark) {
+        .bg      { fill:#0f172a }
+        .gp      { stroke:#1e293b }
+        .t1      { fill:#f1f5f9 }
+        .t2      { fill:#94a3b8 }
+        .fl      { stroke:#1e293b }
+        .ft      { fill:#334155 }
+        .line    { stroke:#334155 }
+        .doneln  { stroke:#2dd4bf }
+        .node    { fill:#1e293b; stroke:#334155 }
+        .nodenow { fill:#2dd4bf; stroke:#5eead4 }
+        .nodenowt{ fill:#0f172a }
+        .card    { fill:#111c30; stroke:#334155 }
+        .cardnow { fill:rgba(45,212,191,0.12); stroke:#0d9488 }
+        .h       { fill:#f1f5f9 }
+        .b       { fill:#94a3b8 }
+        .mo      { fill:#94a3b8 }
+        .nowpill { fill:#2dd4bf }
+        .nowpillt{ fill:#0f172a }
+        .tag     { fill:#3f331a; stroke:#b45309 }
+        .tagtx   { fill:#fcd34d }
+      }
+    </style>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#e2e8f0" stroke-width="0.5" class="gp"/>
+    </pattern>
+  </defs>
+
+  <rect width="980" height="520" fill="#ffffff" class="bg"/>
+  <rect width="980" height="520" fill="url(#grid)"/>
+
+  <g id="title" aria-label="Title" data-component-type="header">
+    <text x="60" y="54" fill="#0f172a" font-size="22" font-weight="700" class="t1">The core product is implemented. Next: validate distribution.</text>
+    <text x="60" y="82" fill="#94a3b8" font-size="15" class="t2">Daily, review, and partner capabilities exist — broader adoption remains to validate.</text>
+    <g id="illustrative-tag" aria-label="Illustrative plan tag" data-component-type="marker">
+      <rect x="770" y="34" width="160" height="30" rx="15" class="tag" stroke-width="1.5"/>
+      <text x="850" y="54" font-size="12" font-weight="700" text-anchor="middle" class="tagtx">illustrative plan</text>
+    </g>
+  </g>
+
+  <!-- timeline spine -->
+  <g id="spine" aria-label="Timeline" data-component-type="connector">
+    <line x1="120" y1="250" x2="900" y2="250" class="line" stroke-width="3"/>
+    <line x1="120" y1="250" x2="200" y2="250" class="doneln" stroke-width="3"/>
+  </g>
+
+  <!-- milestone 1: beta (now) -->
+  <g id="ms-beta" aria-label="Implemented product, current state" data-component-type="milestone">
+    <rect x="60" y="120" width="220" height="96" rx="10" class="cardnow" stroke-width="2.5"/>
+    <text x="80" y="150" font-size="16" font-weight="700" class="h">Implemented core</text>
+    <text x="80" y="174" font-size="12" class="b">Daily ritual, review cadence,</text>
+    <text x="80" y="190" font-size="12" class="b">and partner model implemented.</text>
+    <text x="80" y="206" font-size="12" class="b">In use by one family.</text>
+    <circle cx="200" cy="250" r="13" class="nodenow" stroke-width="2.5"/>
+    <text x="200" y="255" font-size="12" font-weight="700" text-anchor="middle" class="nodenowt">✓</text>
+    <g id="you-are-here" aria-label="you are here" data-component-type="marker">
+      <rect x="150" y="286" width="100" height="26" rx="13" class="nowpill"/>
+      <text x="200" y="303" font-size="12" font-weight="700" text-anchor="middle" class="nowpillt">you are here</text>
+    </g>
+    <text x="200" y="336" font-size="12" text-anchor="middle" class="mo">Month 0</text>
+  </g>
+
+  <!-- milestone 2: paid family launch -->
+  <g id="ms-family" aria-label="Paid family launch milestone" data-component-type="milestone">
+    <circle cx="430" cy="250" r="11" class="node" stroke-width="2.5"/>
+    <rect x="330" y="286" width="200" height="96" rx="10" class="card" stroke-width="2"/>
+    <text x="350" y="314" font-size="15" font-weight="700" class="h">Paid family launch</text>
+    <text x="350" y="338" font-size="12" class="b">Open signup, measure the</text>
+    <text x="350" y="354" font-size="12" class="b">funnel: activation, retention,</text>
+    <text x="350" y="370" font-size="12" class="b">conversion.</text>
+    <text x="430" y="230" font-size="12" text-anchor="middle" class="mo">~Month 3–6</text>
+  </g>
+
+  <!-- milestone 3: coach seats -->
+  <g id="ms-coach" aria-label="Coach seats milestone" data-component-type="milestone">
+    <circle cx="620" cy="250" r="11" class="node" stroke-width="2.5"/>
+    <rect x="520" y="120" width="200" height="96" rx="10" class="card" stroke-width="2"/>
+    <text x="540" y="148" font-size="15" font-weight="700" class="h">Coach seats</text>
+    <text x="540" y="172" font-size="12" class="b">Turn on multi-seat partners</text>
+    <text x="540" y="188" font-size="12" class="b">for tutors &amp; mentors — first</text>
+    <text x="540" y="204" font-size="12" class="b">recurring B2B revenue.</text>
+    <text x="620" y="286" font-size="12" text-anchor="middle" class="mo">~Month 9–12</text>
+  </g>
+
+  <!-- milestone 4: school pilot -->
+  <g id="ms-school" aria-label="School pilot milestone" data-component-type="milestone">
+    <circle cx="820" cy="250" r="11" class="node" stroke-width="2.5"/>
+    <rect x="720" y="286" width="210" height="96" rx="10" class="card" stroke-width="2"/>
+    <text x="740" y="314" font-size="15" font-weight="700" class="h">School pilot</text>
+    <text x="740" y="338" font-size="12" class="b">One classroom SEL pilot —</text>
+    <text x="740" y="354" font-size="12" class="b">the expansion story becomes</text>
+    <text x="740" y="370" font-size="12" class="b">evidence, not a slide.</text>
+    <text x="820" y="230" font-size="12" text-anchor="middle" class="mo">~Month 12–18</text>
+  </g>
+
+  <g id="footer" aria-label="Source citation" data-component-type="footer">
+    <line x1="60" y1="486" x2="920" y2="486" stroke="#e2e8f0" stroke-width="1" class="fl"/>
+    <text x="60" y="500" fill="#94a3b8" font-size="11" class="ft">Current state confirmed; future timing and adoption are illustrative. See goalgrid-pitch.md.</text>
+  </g>
+</svg>

@@ -1,0 +1,22 @@
+node_modules/
+dist/
+*.local
+
+# Remote build artifacts copied into host public during production build
+apps/host/public/profile/
+apps/host/public/case-studies/
+apps/host/public/blog/
+
+# Editor
+.vscode/
+.idea/
+*.swp
+
+# Site assembly output
+site-dist/
+
+# Terraform
+terraform/.terraform/
+terraform/*.tfstate
+terraform/*.tfstate.*
+terraform/*.tfplan

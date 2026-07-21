@@ -1,0 +1,54 @@
+name: Deploy Site
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - apps/welcome/**
+      - apps/pitch/**
+      - apps/workshop/**
+      - scripts/**
+      - .github/workflows/deploy-site.yml
+      - yarn.lock
+
+concurrency:
+  group: deploy-site
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version-file: mise.toml
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Build welcome page
+        run: echo "Welcome page is static — no build needed"
+
+      - name: Build pitch app
+        run: |
+          if [ -f apps/pitch/package.json ]; then
+            bun run --cwd apps/pitch build 2>&1
+          fi
+
+      - name: Build workshop app (if present)
+        run: |
+          if [ -f apps/workshop/package.json ]; then
+            bun run --cwd apps/workshop build 2>&1
+          fi
+
+      - name: Assemble site
+        run: bash scripts/assemble-site.sh
+
+      - uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy site-dist/ --project-name minosense --branch main

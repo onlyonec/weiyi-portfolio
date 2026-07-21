@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560">
+  <title>Rewards Fade, Identity Lasts — Motivation Decay</title>
+  <desc>Two motivation curves over time: an extrinsic-reward curve that spikes then collapses when the reward stops, versus an identity-based curve that climbs to a durable plateau.</desc>
+
+  <defs>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap');
+      text { font-family: 'JetBrains Mono', 'SF Mono', 'Cascadia Code', monospace; }
+      .ext      { stroke:#e11d48; fill:none }
+      .extarea  { fill:rgba(225,29,72,0.10) }
+      .exttx    { fill:#be123c }
+      .idn      { stroke:#0d9488; fill:none }
+      .idnarea  { fill:rgba(13,148,136,0.12) }
+      .idntx    { fill:#0f766e }
+      .axis     { stroke:#94a3b8 }
+      .axistx   { fill:#64748b }
+      .stopln   { stroke:#d97706 }
+      .stoptx   { fill:#b45309 }
+      .dot      { fill:#ffffff }
+      @media (prefers-color-scheme: dark) {
+        .bg       { fill:#0f172a }
+        .gp       { stroke:#1e293b }
+        .t1       { fill:#f1f5f9 }
+        .t2       { fill:#94a3b8 }
+        .fl       { stroke:#1e293b }
+        .ft       { fill:#334155 }
+        .ext      { stroke:#fb7185 }
+        .extarea  { fill:rgba(251,113,133,0.14) }
+        .exttx    { fill:#fda4af }
+        .idn      { stroke:#2dd4bf }
+        .idnarea  { fill:rgba(45,212,191,0.16) }
+        .idntx    { fill:#5eead4 }
+        .axis     { stroke:#475569 }
+        .axistx   { fill:#94a3b8 }
+        .stopln   { stroke:#fbbf24 }
+        .stoptx   { fill:#fcd34d }
+        .dot      { fill:#0f172a }
+      }
+    </style>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#e2e8f0" stroke-width="0.5" class="gp"/>
+    </pattern>
+  </defs>
+
+  <rect width="960" height="560" fill="#ffffff" class="bg"/>
+  <rect width="960" height="560" fill="url(#grid)"/>
+
+  <g id="title" aria-label="Title" data-component-type="header">
+    <text x="60" y="58" fill="#0f172a" font-size="30" font-weight="700" class="t1">Rewards fade. Identity lasts.</text>
+    <text x="60" y="86" fill="#94a3b8" font-size="16" class="t2">Two ways to motivate a kid — and what happens the day you stop.</text>
+  </g>
+
+  <!-- plot axes -->
+  <g id="axes" aria-label="Motivation over time axes" data-component-type="connector">
+    <line x1="140" y1="470" x2="880" y2="470" class="axis" stroke-width="2"/>
+    <line x1="140" y1="470" x2="140" y2="130" class="axis" stroke-width="2"/>
+    <text x="880" y="496" font-size="13" text-anchor="end" class="axistx">time →</text>
+    <text font-size="13" text-anchor="middle" class="axistx" transform="rotate(-90 122 300)" x="122" y="300">motivation</text>
+  </g>
+
+  <!-- reward-stops marker -->
+  <g id="reward-stops" aria-label="Reward stops marker" data-component-type="marker">
+    <line x1="520" y1="150" x2="520" y2="470" class="stopln" stroke-width="2" stroke-dasharray="6 5"/>
+    <text x="520" y="142" font-size="14" font-weight="700" text-anchor="middle" class="stoptx">the reward stops</text>
+  </g>
+
+  <!-- extrinsic curve: rises to a spike, then collapses below baseline -->
+  <g id="curve-extrinsic" aria-label="Extrinsic reward motivation curve" data-component-type="series">
+    <path d="M140,380 C260,300 400,205 500,188 L520,188 C600,258 660,388 720,428 C780,450 830,452 860,453 L860,470 L140,470 Z" class="extarea"/>
+    <path d="M140,380 C260,300 400,205 500,188 L520,188 C600,258 660,388 720,428 C780,450 830,452 860,453" class="ext" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="500" cy="188" r="5" class="ext" stroke-width="3"/>
+    <circle cx="500" cy="188" r="2.5" class="dot"/>
+    <text x="470" y="172" font-size="14" font-weight="700" text-anchor="end" class="exttx">sticker / screen-time</text>
+    <text x="828" y="440" font-size="14" font-weight="700" text-anchor="end" class="exttx">worse than the start</text>
+  </g>
+
+  <!-- identity curve: gentle durable climb to a high plateau (line only — no area fill, to keep the pink "reward volume" reading clean) -->
+  <g id="curve-identity" aria-label="Identity-based motivation curve" data-component-type="series">
+    <path d="M140,412 C320,384 430,322 540,292 C670,256 770,228 860,218" class="idn" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="860" cy="218" r="5" class="idn" stroke-width="3"/>
+    <circle cx="860" cy="218" r="2.5" class="dot"/>
+    <text x="700" y="250" font-size="14" font-weight="700" class="idntx">"I'm someone who shows up"</text>
+  </g>
+
+  <!-- legend -->
+  <g id="legend" aria-label="Legend" data-component-type="legend">
+    <line x1="200" y1="512" x2="236" y2="512" class="ext" stroke-width="4" stroke-linecap="round"/>
+    <text x="244" y="517" font-size="14" class="exttx" font-weight="600">Extrinsic — behaviour you rent</text>
+    <line x1="560" y1="512" x2="596" y2="512" class="idn" stroke-width="4" stroke-linecap="round"/>
+    <text x="604" y="517" font-size="14" class="idntx" font-weight="600">Identity — the engine that stays</text>
+  </g>
+
+  <g id="footer" aria-label="Source citation" data-component-type="footer">
+    <line x1="60" y1="540" x2="900" y2="540" stroke="#e2e8f0" stroke-width="1" class="fl"/>
+    <text x="60" y="553" fill="#94a3b8" font-size="11" class="ft">Deci (1971) intrinsic-motivation puzzle experiment. Conceptual — not to scale.</text>
+  </g>
+</svg>

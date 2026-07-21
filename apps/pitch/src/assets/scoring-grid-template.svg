@@ -1,0 +1,236 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 580">
+  <title>Daily Questions · Weekly Scoring Grid</title>
+  <desc>Printable weekly scoring grid template: five question rows × seven day columns with question label area and streak tracker footer.</desc>
+
+  <defs>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap');
+      text { font-family: 'JetBrains Mono', 'SF Mono', 'Cascadia Code', monospace; }
+      @media (prefers-color-scheme: dark) {
+        .bg       { fill: #0f172a }
+        .gp       { stroke: #1e293b }
+        .titlebar { fill: #0f172a; stroke: #334155 }
+        .t1       { fill: #f1f5f9 }
+        .t2       { fill: #94a3b8 }
+        .t3       { fill: #64748b }
+        .hdr      { fill: #1e293b; stroke: #334155 }
+        .hdr-t    { fill: #94a3b8 }
+        .qlbl     { fill: #161f2e; stroke: #334155 }
+        .ql-t     { fill: #64748b }
+        .ql-line  { stroke: #293548 }
+        .cell-wkd { fill: #0c1a2e; stroke: #1e293b }
+        .cell-neu { fill: #0f172a; stroke: #1e293b }
+        .cell-wke { fill: #18110a; stroke: #1e293b }
+        .guide-b  { fill: #1e3a5f }
+        .guide-a  { fill: #2d1f00 }
+        .guide-n  { fill: #1e293b }
+        .footer   { fill: #1e293b; stroke: #334155 }
+        .streak-c { fill: none; stroke: #475569 }
+        .at-b     { fill: #38bdf8 }
+        .at-a     { fill: #fbbf24 }
+      }
+    </style>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#e2e8f0" stroke-width="0.5" class="gp"/>
+    </pattern>
+  </defs>
+
+  <rect width="900" height="580" fill="#ffffff" class="bg"/>
+  <rect width="900" height="580" fill="url(#grid)"/>
+
+  <!-- ── TITLE BAR ── -->
+  <g id="title" aria-label="Weekly Scoring Grid title" data-component-type="header">
+    <rect x="20" y="14" width="860" height="52" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5" class="titlebar"/>
+    <text x="450" y="43" fill="#0f172a" font-size="15" font-weight="700" text-anchor="middle" class="t1">DAILY QUESTIONS · WEEKLY SCORING GRID</text>
+    <text x="450" y="58" fill="#94a3b8" font-size="8" text-anchor="middle" class="t2">Score 1–10 each evening  ·  1–3 low effort  ·  4–6 some effort  ·  7–9 strong effort  ·  10 best possible</text>
+  </g>
+
+  <!-- ── COLUMN HEADERS (y=70..98) ── -->
+  <g id="col-headers" aria-label="Day column headers" data-component-type="header-row">
+    <rect x="20" y="70" width="158" height="28" rx="0" fill="#f1f5f9" stroke="#e2e8f0" class="hdr"/>
+    <text x="99" y="88" fill="#64748b" font-size="7" font-weight="600" text-anchor="middle" class="hdr-t">QUESTION  ↓  write below</text>
+
+    <rect x="180" y="70" width="100" height="28" fill="#f0f9ff" stroke="#e2e8f0" class="cell-wkd"/>
+    <text x="230" y="88" fill="#0ea5e9" font-size="10" font-weight="700" text-anchor="middle" class="at-b">MON</text>
+
+    <rect x="280" y="70" width="100" height="28" fill="#f8fafc" stroke="#e2e8f0" class="cell-neu"/>
+    <text x="330" y="88" fill="#64748b" font-size="10" font-weight="700" text-anchor="middle" class="hdr-t">TUE</text>
+
+    <rect x="380" y="70" width="100" height="28" fill="#f0f9ff" stroke="#e2e8f0" class="cell-wkd"/>
+    <text x="430" y="88" fill="#0ea5e9" font-size="10" font-weight="700" text-anchor="middle" class="at-b">WED</text>
+
+    <rect x="480" y="70" width="100" height="28" fill="#f8fafc" stroke="#e2e8f0" class="cell-neu"/>
+    <text x="530" y="88" fill="#64748b" font-size="10" font-weight="700" text-anchor="middle" class="hdr-t">THU</text>
+
+    <rect x="580" y="70" width="100" height="28" fill="#f0f9ff" stroke="#e2e8f0" class="cell-wkd"/>
+    <text x="630" y="88" fill="#0ea5e9" font-size="10" font-weight="700" text-anchor="middle" class="at-b">FRI</text>
+
+    <rect x="680" y="70" width="100" height="28" fill="#fffbeb" stroke="#e2e8f0" class="cell-wke"/>
+    <text x="730" y="88" fill="#d97706" font-size="10" font-weight="700" text-anchor="middle" class="at-a">SAT</text>
+
+    <rect x="780" y="70" width="100" height="28" fill="#fffbeb" stroke="#e2e8f0" class="cell-wke"/>
+    <text x="830" y="88" fill="#d97706" font-size="10" font-weight="700" text-anchor="middle" class="at-a">SUN</text>
+  </g>
+
+  <!-- ── QUESTION ROWS (y=98..498, h=80 each) ── -->
+
+  <!-- Q1 (y=98..178) -->
+  <g id="row-q1" aria-label="Question 1 row" data-component-type="scoring-row">
+    <rect x="20"  y="98" width="158" height="80" fill="#fafafa" stroke="#e2e8f0" class="qlbl"/>
+    <text x="28"  y="112" fill="#6366f1" font-size="8.5" font-weight="700" class="at-b">Q1</text>
+    <text x="44"  y="112" fill="#94a3b8" font-size="7" class="ql-t">Did I do my best to</text>
+    <line x1="28" y1="122" x2="170" y2="122" stroke="#cbd5e1" stroke-width="0.6" stroke-dasharray="3,3" class="ql-line"/>
+    <line x1="28" y1="136" x2="170" y2="136" stroke="#cbd5e1" stroke-width="0.6" stroke-dasharray="3,3" class="ql-line"/>
+    <line x1="28" y1="150" x2="170" y2="150" stroke="#cbd5e1" stroke-width="0.6" stroke-dasharray="3,3" class="ql-line"/>
+    <line x1="28" y1="164" x2="170" y2="164" stroke="#cbd5e1" stroke-width="0.6" stroke-dasharray="3,3" class="ql-line"/>
+    <rect x="180" y="98"  width="100" height="80" fill="#f0f9ff" stroke="#e2e8f0" class="cell-wkd"/>
+    <text x="230" y="170" fill="#7dd3fc" font-size="7" text-anchor="middle" class="guide-b">__ / 10</text>
+    <rect x="280" y="98"  width="100" height="80" fill="#ffffff" stroke="#e2e8f0" class="cell-neu"/>
+    <text x="330" y="170" fill="#94a3b8" font-size="7" text-anchor="middle" class="guide-n">__ / 10</text>
+    <rect x="380" y="98"  width="100" height="80" fill="#f0f9ff" stroke="#e2e8f0" class="cell-wkd"/>
+    <text x="430" y="170" fill="#7dd3fc" font-size="7" text-anchor="middle" class="guide-b">__ / 10</text>
+    <rect x="480" y="98"  width="100" height="80" fill="#ffffff" stroke="#e2e8f0" class="cell-neu"/>
+    <text x="530" y="170" fill="#94a3b8" font-size="7" text-anchor="middle" class="guide-n">__ / 10</text>
+    <rect x="580" y="98"  width="100" height="80" fill="#f0f9ff" stroke="#e2e8f0" class="cell-wkd"/>
+    <text x="630" y="170" fill="#7dd3fc" font-size="7" text-anchor="middle" class="guide-b">__ / 10</text>
+    <rect x="680" y="98"  width="100" height="80" fill="#fffbeb" stroke="#e2e8f0" class="cell-wke"/>
+    <text x="730" y="170" fill="#fbbf24" font-size="7" text-anchor="middle" class="guide-a">__ / 10</text>
+    <rect x="780" y="98"  width="100" height="80" fill="#fffbeb" stroke="#e2e8f0" class="cell-wke"/>
+    <text x="830" y="170" fill="#fbbf24" font-size="7" text-anchor="middle" class="guide-a">__ / 10</text>
+  </g>
+
+  <!-- Q2 (y=178..258) -->
+  <g id="row-q2" aria-label="Question 2 row" data-component-type="scoring-row">
+    <rect x="20"  y="178" width="158" height="80" fill="#fafafa" stroke="#e2e8f0" class="qlbl"/>
+    <text x="28"  y="192" fill="#0ea5e9" font-size="8.5" font-weight="700" class="at-b">Q2</text>
+    <text x="44"  y="192" fill="#94a3b8" font-size="7" class="ql-t">Did I do my best to</text>
+    <line x1="28" y1="202" x2="170" y2="202" stroke="#cbd5e1" stroke-width="0.6" stroke-dasharray="3,3" class="ql-line"/>
+    <line x1="28" y1="216" x2="170" y2="216" stroke="#cbd5e1" stroke-width="0.6" stroke-dasharray="3,3" class="ql-line"/>
+    <line x1="28" y1="230" x2="170" y2="230" stroke="#cbd5e1" stroke-width="0.6" stroke-dasharray="3,3" class="ql-line"/>
+    <line x1="28" y1="244" x2="170" y2="244" stroke="#cbd5e1" stroke-width="0.6" stroke-dasharray="3,3" class="ql-line"/>
+    <rect x="180" y="178" width="100" height="80" fill="#f0f9ff" stroke="#e2e8f0" class="cell-wkd"/>
+    <text x="230" y="250" fill="#7dd3fc" font-size="7" text-anchor="middle" class="guide-b">__ / 10</text>
+    <rect x="280" y="178" width="100" height="80" fill="#ffffff" stroke="#e2e8f0" class="cell-neu"/>
+    <text x="330" y="250" fill="#94a3b8" font-size="7" text-anchor="middle" class="guide-n">__ / 10</text>
+    <rect x="380" y="178" width="100" height="80" fill="#f0f9ff" stroke="#e2e8f0" class="cell-wkd"/>
+    <text x="430" y="250" fill="#7dd3fc" font-size="7" text-anchor="middle" class="guide-b">__ / 10</text>
+    <rect x="480" y="178" width="100" height="80" fill="#ffffff" stroke="#e2e8f0" class="cell-neu"/>
+    <text x="530" y="250" fill="#94a3b8" font-size="7" text-anchor="middle" class="guide-n">__ / 10</text>
+    <rect x="580" y="178" width="100" height="80" fill="#f0f9ff" stroke="#e2e8f0" class="cell-wkd"/>
+    <text x="630" y="250" fill="#7dd3fc" font-size="7" text-anchor="middle" class="guide-b">__ / 10</text>
+    <rect x="680" y="178" width="100" height="80" fill="#fffbeb" stroke="#e2e8f0" class="cell-wke"/>
+    <text x="730" y="250" fill="#fbbf24" font-size="7" text-anchor="middle" class="guide-a">__ / 10</text>
+    <rect x="780" y="178" width="100" height="80" fill="#fffbeb" stroke="#e2e8f0" class="cell-wke"/>
+    <text x="830" y="250" fill="#fbbf24" font-size="7" text-anchor="middle" class="guide-a">__ / 10</text>
+  </g>
+
+  <!-- Q3 (y=258..338) -->
+  <g id="row-q3" aria-label="Question 3 row" data-component-type="scoring-row">
+    <rect x="20"  y="258" width="158" height="80" fill="#fafafa" stroke="#e2e8f0" class="qlbl"/>
+    <text x="28"  y="272" fill="#14b8a6" font-size="8.5" font-weight="700" class="at-b">Q3</text>
+    <text x="44"  y="272" fill="#94a3b8" font-size="7" class="ql-t">Did I do my best to</text>
+    <line x1="28" y1="282" x2="170" y2="282" stroke="#cbd5e1" stroke-width="0.6" stroke-dasharray="3,3" class="ql-line"/>
+    <line x1="28" y1="296" x2="170" y2="296" stroke="#cbd5e1" stroke-width="0.6" stroke-dasharray="3,3" class="ql-line"/>
+    <line x1="28" y1="310" x2="170" y2="310" stroke="#cbd5e1" stroke-width="0.6" stroke-dasharray="3,3" class="ql-line"/>
+    <line x1="28" y1="324" x2="170" y2="324" stroke="#cbd5e1" stroke-width="0.6" stroke-dasharray="3,3" class="ql-line"/>
+    <rect x="180" y="258" width="100" height="80" fill="#f0f9ff" stroke="#e2e8f0" class="cell-wkd"/>
+    <text x="230" y="330" fill="#7dd3fc" font-size="7" text-anchor="middle" class="guide-b">__ / 10</text>
+    <rect x="280" y="258" width="100" height="80" fill="#ffffff" stroke="#e2e8f0" class="cell-neu"/>
+    <text x="330" y="330" fill="#94a3b8" font-size="7" text-anchor="middle" class="guide-n">__ / 10</text>
+    <rect x="380" y="258" width="100" height="80" fill="#f0f9ff" stroke="#e2e8f0" class="cell-wkd"/>
+    <text x="430" y="330" fill="#7dd3fc" font-size="7" text-anchor="middle" class="guide-b">__ / 10</text>
+    <rect x="480" y="258" width="100" height="80" fill="#ffffff" stroke="#e2e8f0" class="cell-neu"/>
+    <text x="530" y="330" fill="#94a3b8" font-size="7" text-anchor="middle" class="guide-n">__ / 10</text>
+    <rect x="580" y="258" width="100" height="80" fill="#f0f9ff" stroke="#e2e8f0" class="cell-wkd"/>
+    <text x="630" y="330" fill="#7dd3fc" font-size="7" text-anchor="middle" class="guide-b">__ / 10</text>
+    <rect x="680" y="258" width="100" height="80" fill="#fffbeb" stroke="#e2e8f0" class="cell-wke"/>
+    <text x="730" y="330" fill="#fbbf24" font-size="7" text-anchor="middle" class="guide-a">__ / 10</text>
+    <rect x="780" y="258" width="100" height="80" fill="#fffbeb" stroke="#e2e8f0" class="cell-wke"/>
+    <text x="830" y="330" fill="#fbbf24" font-size="7" text-anchor="middle" class="guide-a">__ / 10</text>
+  </g>
+
+  <!-- Q4 (y=338..418) -->
+  <g id="row-q4" aria-label="Question 4 row" data-component-type="scoring-row">
+    <rect x="20"  y="338" width="158" height="80" fill="#fafafa" stroke="#e2e8f0" class="qlbl"/>
+    <text x="28"  y="352" fill="#22c55e" font-size="8.5" font-weight="700" class="at-b">Q4</text>
+    <text x="44"  y="352" fill="#94a3b8" font-size="7" class="ql-t">Did I do my best to</text>
+    <line x1="28" y1="362" x2="170" y2="362" stroke="#cbd5e1" stroke-width="0.6" stroke-dasharray="3,3" class="ql-line"/>
+    <line x1="28" y1="376" x2="170" y2="376" stroke="#cbd5e1" stroke-width="0.6" stroke-dasharray="3,3" class="ql-line"/>
+    <line x1="28" y1="390" x2="170" y2="390" stroke="#cbd5e1" stroke-width="0.6" stroke-dasharray="3,3" class="ql-line"/>
+    <line x1="28" y1="404" x2="170" y2="404" stroke="#cbd5e1" stroke-width="0.6" stroke-dasharray="3,3" class="ql-line"/>
+    <rect x="180" y="338" width="100" height="80" fill="#f0f9ff" stroke="#e2e8f0" class="cell-wkd"/>
+    <text x="230" y="410" fill="#7dd3fc" font-size="7" text-anchor="middle" class="guide-b">__ / 10</text>
+    <rect x="280" y="338" width="100" height="80" fill="#ffffff" stroke="#e2e8f0" class="cell-neu"/>
+    <text x="330" y="410" fill="#94a3b8" font-size="7" text-anchor="middle" class="guide-n">__ / 10</text>
+    <rect x="380" y="338" width="100" height="80" fill="#f0f9ff" stroke="#e2e8f0" class="cell-wkd"/>
+    <text x="430" y="410" fill="#7dd3fc" font-size="7" text-anchor="middle" class="guide-b">__ / 10</text>
+    <rect x="480" y="338" width="100" height="80" fill="#ffffff" stroke="#e2e8f0" class="cell-neu"/>
+    <text x="530" y="410" fill="#94a3b8" font-size="7" text-anchor="middle" class="guide-n">__ / 10</text>
+    <rect x="580" y="338" width="100" height="80" fill="#f0f9ff" stroke="#e2e8f0" class="cell-wkd"/>
+    <text x="630" y="410" fill="#7dd3fc" font-size="7" text-anchor="middle" class="guide-b">__ / 10</text>
+    <rect x="680" y="338" width="100" height="80" fill="#fffbeb" stroke="#e2e8f0" class="cell-wke"/>
+    <text x="730" y="410" fill="#fbbf24" font-size="7" text-anchor="middle" class="guide-a">__ / 10</text>
+    <rect x="780" y="338" width="100" height="80" fill="#fffbeb" stroke="#e2e8f0" class="cell-wke"/>
+    <text x="830" y="410" fill="#fbbf24" font-size="7" text-anchor="middle" class="guide-a">__ / 10</text>
+  </g>
+
+  <!-- Q5 (y=418..498) -->
+  <g id="row-q5" aria-label="Question 5 row" data-component-type="scoring-row">
+    <rect x="20"  y="418" width="158" height="80" fill="#fafafa" stroke="#e2e8f0" class="qlbl"/>
+    <text x="28"  y="432" fill="#f59e0b" font-size="8.5" font-weight="700" class="at-b">Q5</text>
+    <text x="44"  y="432" fill="#94a3b8" font-size="7" class="ql-t">Did I do my best to</text>
+    <line x1="28" y1="442" x2="170" y2="442" stroke="#cbd5e1" stroke-width="0.6" stroke-dasharray="3,3" class="ql-line"/>
+    <line x1="28" y1="456" x2="170" y2="456" stroke="#cbd5e1" stroke-width="0.6" stroke-dasharray="3,3" class="ql-line"/>
+    <line x1="28" y1="470" x2="170" y2="470" stroke="#cbd5e1" stroke-width="0.6" stroke-dasharray="3,3" class="ql-line"/>
+    <line x1="28" y1="484" x2="170" y2="484" stroke="#cbd5e1" stroke-width="0.6" stroke-dasharray="3,3" class="ql-line"/>
+    <rect x="180" y="418" width="100" height="80" fill="#f0f9ff" stroke="#e2e8f0" class="cell-wkd"/>
+    <text x="230" y="490" fill="#7dd3fc" font-size="7" text-anchor="middle" class="guide-b">__ / 10</text>
+    <rect x="280" y="418" width="100" height="80" fill="#ffffff" stroke="#e2e8f0" class="cell-neu"/>
+    <text x="330" y="490" fill="#94a3b8" font-size="7" text-anchor="middle" class="guide-n">__ / 10</text>
+    <rect x="380" y="418" width="100" height="80" fill="#f0f9ff" stroke="#e2e8f0" class="cell-wkd"/>
+    <text x="430" y="490" fill="#7dd3fc" font-size="7" text-anchor="middle" class="guide-b">__ / 10</text>
+    <rect x="480" y="418" width="100" height="80" fill="#ffffff" stroke="#e2e8f0" class="cell-neu"/>
+    <text x="530" y="490" fill="#94a3b8" font-size="7" text-anchor="middle" class="guide-n">__ / 10</text>
+    <rect x="580" y="418" width="100" height="80" fill="#f0f9ff" stroke="#e2e8f0" class="cell-wkd"/>
+    <text x="630" y="490" fill="#7dd3fc" font-size="7" text-anchor="middle" class="guide-b">__ / 10</text>
+    <rect x="680" y="418" width="100" height="80" fill="#fffbeb" stroke="#e2e8f0" class="cell-wke"/>
+    <text x="730" y="490" fill="#fbbf24" font-size="7" text-anchor="middle" class="guide-a">__ / 10</text>
+    <rect x="780" y="418" width="100" height="80" fill="#fffbeb" stroke="#e2e8f0" class="cell-wke"/>
+    <text x="830" y="490" fill="#fbbf24" font-size="7" text-anchor="middle" class="guide-a">__ / 10</text>
+  </g>
+
+  <!-- ── FOOTER: STREAK TRACKER (y=502..562) ── -->
+  <g id="footer" aria-label="Streak tracker footer" data-component-type="footer">
+    <rect x="20" y="502" width="860" height="60" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5" class="footer"/>
+
+    <!-- Week label -->
+    <text x="32" y="522" fill="#64748b" font-size="8" font-weight="600" class="t3">WEEK OF:</text>
+    <line x1="98" y1="522" x2="240" y2="522" stroke="#94a3b8" stroke-width="0.8" class="ql-line"/>
+
+    <!-- Streak circles -->
+    <text x="32" y="548" fill="#64748b" font-size="8" font-weight="600" class="t3">STREAK:</text>
+    <!-- 14 circles for streak (2-week max visual) -->
+    <circle cx="104" cy="544" r="7" fill="none" stroke="#e2e8f0" stroke-width="1.5" class="streak-c" aria-label="streak day 1"/>
+    <circle cx="122" cy="544" r="7" fill="none" stroke="#e2e8f0" stroke-width="1.5" class="streak-c" aria-label="streak day 2"/>
+    <circle cx="140" cy="544" r="7" fill="none" stroke="#e2e8f0" stroke-width="1.5" class="streak-c" aria-label="streak day 3"/>
+    <circle cx="158" cy="544" r="7" fill="none" stroke="#e2e8f0" stroke-width="1.5" class="streak-c" aria-label="streak day 4"/>
+    <circle cx="176" cy="544" r="7" fill="none" stroke="#e2e8f0" stroke-width="1.5" class="streak-c" aria-label="streak day 5"/>
+    <circle cx="194" cy="544" r="7" fill="none" stroke="#e2e8f0" stroke-width="1.5" class="streak-c" aria-label="streak day 6"/>
+    <circle cx="212" cy="544" r="7" fill="none" stroke="#e2e8f0" stroke-width="1.5" class="streak-c" aria-label="streak day 7"/>
+    <text x="226" y="548" fill="#94a3b8" font-size="9" class="t2">·</text>
+    <circle cx="242" cy="544" r="7" fill="none" stroke="#e2e8f0" stroke-width="1.5" class="streak-c" aria-label="streak day 8"/>
+    <circle cx="260" cy="544" r="7" fill="none" stroke="#e2e8f0" stroke-width="1.5" class="streak-c" aria-label="streak day 9"/>
+    <circle cx="278" cy="544" r="7" fill="none" stroke="#e2e8f0" stroke-width="1.5" class="streak-c" aria-label="streak day 10"/>
+    <circle cx="296" cy="544" r="7" fill="none" stroke="#e2e8f0" stroke-width="1.5" class="streak-c" aria-label="streak day 11"/>
+    <circle cx="314" cy="544" r="7" fill="none" stroke="#e2e8f0" stroke-width="1.5" class="streak-c" aria-label="streak day 12"/>
+    <circle cx="332" cy="544" r="7" fill="none" stroke="#e2e8f0" stroke-width="1.5" class="streak-c" aria-label="streak day 13"/>
+    <circle cx="350" cy="544" r="7" fill="none" stroke="#e2e8f0" stroke-width="1.5" class="streak-c" aria-label="streak day 14"/>
+    <text x="370" y="548" fill="#94a3b8" font-size="7" class="t2">days in a row →</text>
+
+    <!-- Right: reminder text -->
+    <text x="868" y="522" fill="#94a3b8" font-size="8" text-anchor="end" class="t2">Showing up every day IS the win.</text>
+    <text x="868" y="536" fill="#94a3b8" font-size="8" text-anchor="end" class="t2">Low score = data, not failure.</text>
+    <text x="868" y="550" fill="#94a3b8" font-size="8" text-anchor="end" class="t2">Your effort belongs to you alone.</text>
+  </g>
+
+</svg>

@@ -1,0 +1,68 @@
+/* === Warm-premium dark design tokens ===
+   Deep ink/indigo base with amber/coral accent and growth-teal. */
+
+:root {
+  /* Backgrounds */
+  --bg-base: #141428;
+  --bg-surface: #1a1a30;
+  --bg-elevated: #22223a;
+  --bg-overlay: rgba(20, 20, 40, 0.85);
+
+  /* Text */
+  --text-primary: #fafafa;
+  --text-secondary: #c4c4d0;
+  --text-tertiary: #8888a0;
+  --text-muted: #6b6b80;
+
+  /* Brand accent — warm amber/coral */
+  --accent-primary: #f59e0b;
+  --accent-secondary: #f97316;
+  --accent-glow: rgba(245, 158, 11, 0.15);
+
+  /* Growth — hopeful teal-green */
+  --growth-primary: #14b8a6;
+  --growth-secondary: #0d9488;
+  --growth-glow: rgba(20, 184, 166, 0.15);
+
+  /* Emotional — warm serif accent */
+  --emotional: #fbbf24;
+
+  /* Grid cell colors */
+  --cell-bg: rgba(255, 255, 255, 0.04);
+  --cell-border: rgba(255, 255, 255, 0.08);
+  --cell-filled: rgba(245, 158, 11, 0.2);
+  --cell-filled-border: rgba(245, 158, 11, 0.4);
+
+  /* Typography */
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-serif: "Lora", Georgia, serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  /* Spacing scale */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 2rem;
+  --space-xl: 4rem;
+  --space-2xl: 8rem;
+
+  /* Scene */
+  --scene-max-width: 640px;
+  --scene-padding: 4rem 2rem;
+
+  /* Transitions */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-fast: 0.3s;
+  --duration-slow: 0.7s;
+}
+
+/* === Reduced motion === */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
