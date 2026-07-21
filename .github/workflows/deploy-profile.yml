@@ -1,12 +1,10 @@
 name: Deploy Profile Worker
 
+# Phase 3 — deferred. This workflow is inactive until Phase 3 designs
+# a compatible ingress that preserves GCP Cloud DNS authority.
 on:
   push:
-    branches: [main]
-    paths:
-      - apps/profile/**
-      - packages/**
-      - .github/workflows/deploy-profile.yml
+    branches: [never]
 
 concurrency:
   group: deploy-profile
@@ -17,12 +15,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
         with:
-          node-version: 22
-          cache: yarn
-      - run: yarn install --frozen-lockfile
-      - run: yarn workspace @minosense/profile build
+          bun-version-file: mise.toml
+      - run: bun install --frozen-lockfile
+      - run: bun run --cwd apps/profile build
       - uses: cloudflare/wrangler-action@v3
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}

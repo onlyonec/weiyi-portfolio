@@ -1,59 +1,94 @@
 # Minosense Portfolio
 
-The source code for my portfolio and principal engineering showcase, deployed at [minosense.com](https://minosense.com).
+Source for [www.minosense.com](https://www.minosense.com) — an engineering showcase deployed on Cloudflare Pages.
 
 ## Architecture
 
-I built this site as a static microfrontend to demonstrate scale patterns. 
+The site has two tiers:
 
-- **Host App (`host`)**: Owns the Mantine theme runtime, React Router, and the lazy remote registry.
-- **Remotes**: `profile`, `caseStudies`, and `blog` act as independent features.
-- **Shared Packages**: Local packages for `ui` components and `build-config`.
+**Phase 2 (active):** Cloudflare Pages serves assembled static content — a welcome page, the GoalGrid investor pitch (`/pitch`), and (future) the "How We Use AI" workshop (`/workshop`).
 
-Everything compiles into a single static artifact deployed to Cloudflare Pages. 
+**Phase 3 (deferred):** The Module Federation microfrontend architecture — an Rsbuild host shell with `profile`, `caseStudies`, and `blog` remotes deployed as independent Cloudflare Workers behind a Router Worker — remains buildable and tested but **not deployed** until a compatible ingress preserving GCP Cloud DNS authority is designed.
 
 ### Stack
 
 - **React 19**
 - **React Router 7** (client-side/declarative mode)
 - **Mantine v9** (default dark mode)
-- **Rsbuild v2**
-- **Module Federation v2**
-- **Biome** 
-- **Yarn Workspaces**
+- **Rsbuild v2** / **Vite v6** (pitch)
+- **Module Federation v2** (Phase 3 only)
+- **Biome**
+- **Bun 1.3.14** (via mise)
+- **Vitest** (unit tests)
+- **Cloudflare Pages** (Phase 2 active deployment)
+- **Cloudflare Workers** (Phase 3 — deferred)
 
 ## Directory Structure
 
 ```text
 .
 ├── apps/
-│   ├── host/          # Host (routing, theme toggle, nav)
-│   ├── blog/          # Remote: MDX blog
-│   ├── caseStudies/   # Remote: Case studies
-│   └── profile/       # Remote: Landing page & profile
+│   ├── host/          # MF host shell (Phase 3)
+│   ├── blog/          # Remote: MDX blog (Phase 3)
+│   ├── caseStudies/   # Remote: Case studies (Phase 3)
+│   ├── profile/       # Remote: Landing page (Phase 3)
+│   ├── pitch/         # GoalGrid investor pitch page (Vite + GSAP)
+│   └── welcome/       # Static welcome page
+├── router/            # Cloudflare Router Worker (Phase 3 — deferred)
 ├── packages/
 │   ├── build-config/  # Rsbuild & Federation presets
 │   └── ui/            # Shared components
-├── package.json
-└── biome.json
+├── scripts/
+│   └── assemble-site.sh  # Aggregate welcome + pitch + workshop → site-dist/
+├── terraform/         # Phase 3 Workers IaC (deferred)
+├── site-dist/         # Assembled Pages deployment output (gitignored)
+├── mise.toml          # Tool versions
+├── biome.json
+├── vitest.config.ts
+├── package.json       # Bun workspaces root
+└── bun.lock
 ```
 
 ## Development
 
 ```bash
-yarn install
+bun install --frozen-lockfile
 
-# Start the dev server for the host and all remotes
-yarn dev
+# Start the MF dev servers (Phase 3 workspaces)
+bun run dev
 
-# Build for production
-yarn build
+# Build pitch only (Phase 2)
+bun run --cwd apps/pitch build
 ```
 
-The app serves at `http://localhost:3000`.
+## Quality Gates
+
+```bash
+# Lint (Biome)
+bun run check
+
+# Type-check all workspaces
+bun run typecheck
+
+# Tests (Vitest)
+bun run test
+```
+
+## Deployment
+
+### Phase 2 (active)
+
+Push to `main` triggers `deploy-site.yml`, which builds the pitch app and assembles all static assets into `site-dist/`, then deploys to Cloudflare Pages via Wrangler.
+
+### Phase 3 (deferred)
+
+Five Worker workflows exist (`deploy-host.yml`, `deploy-profile.yml`, etc.) but are disabled (trigger `branches: [never]`). The Router Worker's `custom_domain` route targeting the apex must remain inactive until Phase 3 ingress is redesigned.
 
 ## Design
 
-The site uses default Mantine with a dark-mode-first aesthetic. Case studies include system architecture SVG diagrams and scale metrics. 
+The site uses default Mantine with a dark-mode-first aesthetic. The pitch page is a self-guided scrollytelling experience built with React + Vite + GSAP ScrollTrigger.
 
-I keep this repository public as an architectural showcase for technical founders and engineering leadership.
+## Notes
+
+- GCP Cloud DNS remains authoritative for `minosense.com` — the Cloudflare Pages site is served from `www.minosense.com` via CNAME.
+- Workers code is buildable and tested but **never deployed** in Phase 2 — see `references/features/minosense-portfolio.md` for the deployment boundary.

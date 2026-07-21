@@ -1,11 +1,11 @@
 name: Deploy Router Worker
 
+# Phase 3 — deferred. The Router Worker's custom_domain route targeting
+# minosense.com must not be deployed until Phase 3 designs a compatible
+# ingress that preserves GCP Cloud DNS authority.
 on:
   push:
-    branches: [main]
-    paths:
-      - router/**
-      - .github/workflows/deploy-router.yml
+    branches: [never]
 
 concurrency:
   group: deploy-router
@@ -16,12 +16,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
         with:
-          node-version: 22
-          cache: yarn
-      - run: yarn install --frozen-lockfile
-      # wrangler bundles the TypeScript at deploy time — no explicit build step needed
+          bun-version-file: mise.toml
+      - run: bun install --frozen-lockfile
       - uses: cloudflare/wrangler-action@v3
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}

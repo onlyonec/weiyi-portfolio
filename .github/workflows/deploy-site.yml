@@ -9,7 +9,7 @@ on:
       - apps/workshop/**
       - scripts/**
       - .github/workflows/deploy-site.yml
-      - yarn.lock
+      - bun.lock
 
 concurrency:
   group: deploy-site

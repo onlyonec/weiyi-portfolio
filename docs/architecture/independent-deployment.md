@@ -139,9 +139,9 @@ Each Worker has its own GitHub Actions workflow, path-filtered so it runs only w
 ```
 
 Each workflow:
-1. Installs workspace dependencies (`yarn install --frozen-lockfile`)
+1. Installs workspace dependencies (`bun install --frozen-lockfile`)
 2. Runs lint + type-check for the specific app
-3. Builds the app (`yarn workspace @minosense/<app> build`)
+3. Builds the app (`bun run --cwd apps/<app> build`)
 4. Deploys via `cloudflare/wrangler-action` (`wrangler deploy`) to the corresponding Worker, authenticated with a `CLOUDFLARE_API_TOKEN` repo secret
 
 > **Note:** Cloudflare's default recommendation for GitHub/GitLab users is Workers Builds (a fully managed build+deploy pipeline). The per-app `wrangler deploy` approach here is chosen for monorepo isolation and custom control over build steps. Both are supported paths.

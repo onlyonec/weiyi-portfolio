@@ -11,5 +11,8 @@
   "dependencies": {
     "@minosense/build-config": "*",
     "@minosense/ui": "*"
+  },
+  "devDependencies": {
+    "@module-federation/enhanced": "^2.5.1"
   }
 }

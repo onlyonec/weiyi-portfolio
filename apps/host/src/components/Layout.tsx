@@ -17,6 +17,11 @@ export function Layout({ children }: LayoutProps) {
   const { colorScheme, toggleColorScheme } = useMantineColorScheme()
   const { pathname } = useLocation()
 
+  function isActive(to: string): boolean {
+    if (to === "/") return pathname === "/"
+    return pathname.startsWith(to)
+  }
+
   return (
     <AppShell
       header={{ height: 60 }}
@@ -26,7 +31,7 @@ export function Layout({ children }: LayoutProps) {
       <AppShell.Header>
         <Group h="100%" px="md" justify="space-between">
           <Group>
-            <Burger opened={opened} onClick={toggle} hiddenFrom="sm" size="sm" />
+            <Burger opened={opened} onClick={toggle} hiddenFrom="sm" size="sm" aria-label="Toggle navigation" />
             <strong>Minosense</strong>
           </Group>
           <Button variant="subtle" size="sm" onClick={() => toggleColorScheme()}>
@@ -37,7 +42,7 @@ export function Layout({ children }: LayoutProps) {
 
       <AppShell.Navbar p="md">
         {NAV_LINKS.map((link) => (
-          <NavLink key={link.to} component={Link} to={link.to} label={link.label} active={pathname === link.to} />
+          <NavLink key={link.to} component={Link} to={link.to} label={link.label} active={isActive(link.to)} />
         ))}
       </AppShell.Navbar>
 

@@ -13,6 +13,37 @@ interface StickySceneOptions {
   stateCount?: number
 }
 
+function showFirstState(visualEl: HTMLElement | null): void {
+  if (visualEl) {
+    visualEl.dataset.state = "0"
+    visualEl.dataset.progress = "0"
+  }
+}
+
+function createBlockTriggers(blockEls: NodeListOf<HTMLElement>, visualEl: HTMLElement, count: number): ScrollTrigger[] {
+  const triggers: ScrollTrigger[] = []
+
+  blockEls.forEach((block, i) => {
+    const progressStart = i / count
+    const trigger = ScrollTrigger.create({
+      trigger: block,
+      start: "top center",
+      end: "bottom center",
+      onEnter: () => {
+        visualEl.dataset.state = String(i)
+        visualEl.dataset.progress = String(progressStart)
+      },
+      onEnterBack: () => {
+        visualEl.dataset.state = String(i)
+        visualEl.dataset.progress = String(progressStart)
+      },
+    })
+    triggers.push(trigger)
+  })
+
+  return triggers
+}
+
 export function useStickyScene<T extends HTMLElement>(options: StickySceneOptions = {}) {
   const ref = useRef<T>(null)
   const { blocks = ".sticky-scene__block", visual = ".sticky-scene__visual", stateCount } = options
@@ -22,7 +53,12 @@ export function useStickyScene<T extends HTMLElement>(options: StickySceneOption
     if (!el) return
 
     const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    if (prefersReduced) return
+    if (prefersReduced) {
+      // Show the first visual state so the content is visible without animation
+      const visualEl = el.querySelector<HTMLElement>(visual)
+      showFirstState(visualEl)
+      return
+    }
 
     const visualEl = el.querySelector<HTMLElement>(visual)
     const blockEls = el.querySelectorAll<HTMLElement>(blocks)
@@ -31,7 +67,7 @@ export function useStickyScene<T extends HTMLElement>(options: StickySceneOption
     const count = stateCount ?? blockEls.length
 
     // Pin the visual
-    ScrollTrigger.create({
+    const pinTrigger = ScrollTrigger.create({
       trigger: el,
       start: "top top",
       end: () => `+=${el.scrollHeight - window.innerHeight}`,
@@ -40,29 +76,12 @@ export function useStickyScene<T extends HTMLElement>(options: StickySceneOption
       invalidateOnRefresh: true,
     })
 
-    // Animate visual state changes as each block scrolls into view
-    blockEls.forEach((block, i) => {
-      const progressStart = i / count
-
-      ScrollTrigger.create({
-        trigger: block,
-        start: "top center",
-        end: "bottom center",
-        onEnter: () => {
-          visualEl.dataset.state = String(i)
-          visualEl.dataset.progress = String(progressStart)
-        },
-        onEnterBack: () => {
-          visualEl.dataset.state = String(i)
-          visualEl.dataset.progress = String(progressStart)
-        },
-      })
-    })
+    const blockTriggers = createBlockTriggers(blockEls, visualEl, count)
+    const ownedTriggers = [pinTrigger, ...blockTriggers]
 
     return () => {
-      const triggers = ScrollTrigger.getAll()
-      for (let i = 0; i < triggers.length; i++) {
-        triggers[i].kill()
+      for (let i = 0; i < ownedTriggers.length; i++) {
+        ownedTriggers[i].kill()
       }
     }
   }, [blocks, visual, stateCount])

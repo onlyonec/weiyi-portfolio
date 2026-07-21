@@ -1,5 +1,5 @@
 import { Suspense } from "react"
-import { BrowserRouter, Route, Routes } from "react-router"
+import { BrowserRouter, Navigate, Route, Routes } from "react-router"
 import { Layout } from "./components/Layout"
 import { createRemoteComponent } from "./remoteRegistry"
 
@@ -27,7 +27,8 @@ export function App() {
             <Route path="/projects/:slug" element={<CaseStudyDetail />} />
             <Route path="/blog" element={<BlogListPage />} />
             <Route path="/blog/:slug" element={<BlogPostPage />} />
-            <Route path="/how-its-built" element={<CaseStudyDetail />} />
+            {/* /how-its-built redirects to the blog post with that slug */}
+            <Route path="/how-its-built" element={<Navigate to="/blog/how-its-built" replace />} />
           </Routes>
         </Suspense>
       </Layout>

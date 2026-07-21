@@ -15,6 +15,9 @@ apps/host/public/blog/
 # Site assembly output
 site-dist/
 
+# Module Federation diagnostics
+mf-stats.json
+
 # Terraform
 terraform/.terraform/
 terraform/*.tfstate
