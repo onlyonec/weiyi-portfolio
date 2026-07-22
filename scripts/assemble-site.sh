@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# assemble-site.sh — Aggregate welcome, pitch, and workshop builds into site-dist/
+# assemble-site.sh — Aggregate welcome, goalgrid, and workshop builds into site-dist/
 set -euo pipefail
 
 ROOT_DIR="$(cd "$(dirname "$0")/.." && pwd)"
@@ -15,13 +15,13 @@ mkdir -p "$OUTPUT_DIR"
 echo "--> Copying welcome page..."
 cp -r "$ROOT_DIR/apps/welcome/"* "$OUTPUT_DIR/"
 
-# Pitch build
-if [ -d "$ROOT_DIR/apps/pitch/dist" ]; then
-  echo "--> Copying pitch build..."
-  mkdir -p "$OUTPUT_DIR/pitch"
-  cp -r "$ROOT_DIR/apps/pitch/dist/"* "$OUTPUT_DIR/pitch/"
+# GoalGrid build
+if [ -d "$ROOT_DIR/apps/goalgrid/dist" ]; then
+  echo "--> Copying GoalGrid build..."
+  mkdir -p "$OUTPUT_DIR/goalgrid"
+  cp -r "$ROOT_DIR/apps/goalgrid/dist/"* "$OUTPUT_DIR/goalgrid/"
 else
-  echo "!! WARNING: pitch dist not found — skipping"
+  echo "!! WARNING: goalgrid dist not found — skipping"
 fi
 
 # Workshop build (future)
@@ -31,10 +31,11 @@ if [ -d "$ROOT_DIR/apps/workshop/dist" ]; then
   cp -r "$ROOT_DIR/apps/workshop/dist/"* "$OUTPUT_DIR/workshop/"
 fi
 
-# Write _redirects
+# Write _redirects (no /pitch redirect; /pitch intentionally absent)
 echo "--> Writing _redirects..."
 cat > "$OUTPUT_DIR/_redirects" << 'REDIRECTS'
-/pitch /pitch/ 301
+# Workshop SPA fallback
+/workshop/* /workshop/index.html 200
 REDIRECTS
 
 echo "==> Site assembled successfully"

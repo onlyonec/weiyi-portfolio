@@ -1,0 +1,53 @@
+version: "3"
+
+silent: true
+
+tasks:
+  goalgrid:dev:
+    desc: Start GoalGrid Vite dev server (hot reload)
+    dir: apps/goalgrid
+    cmds:
+      - bun run dev -- --host 0.0.0.0
+
+  goalgrid:build:
+    desc: Build GoalGrid for production
+    dir: apps/goalgrid
+    cmds:
+      - bun run build
+
+  goalgrid:preview:
+    desc: Preview the built GoalGrid output
+    dir: apps/goalgrid
+    deps: [goalgrid:build]
+    cmds:
+      - bun run preview
+
+  check:lint:
+    desc: Run Biome linter on all files
+    cmds:
+      - bun run check
+
+  check:type:
+    desc: Run TypeScript type-checking across all workspaces
+    cmds:
+      - bun run typecheck
+
+  check:test:
+    desc: Run all vitest tests
+    deps: [goalgrid:build]
+    cmds:
+      - bun run test
+
+  check:
+    desc: Run all checks (lint, type, test)
+    deps: [check:lint, check:type, check:test]
+
+  site:assemble:
+    desc: Assemble all built apps into site-dist/
+    deps: [goalgrid:build]
+    cmds:
+      - bash scripts/assemble-site.sh
+
+  default:
+    desc: Run all checks (default task)
+    deps: [check]
