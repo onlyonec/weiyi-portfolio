@@ -25,7 +25,7 @@ describe("assembly", () => {
     expect(existsSync(`${SITE_DIST}/index.html`)).toBe(true)
     expect(existsSync(`${SITE_DIST}/style.css`)).toBe(true)
     expect(existsSync(`${SITE_DIST}/_redirects`)).toBe(true)
-    expect(existsSync(`${SITE_DIST}/pitch/index.html`)).toBe(true)
+    expect(existsSync(`${SITE_DIST}/goalgrid/index.html`)).toBe(true)
   })
 
   it("copies the welcome page to the output root", () => {
@@ -34,8 +34,15 @@ describe("assembly", () => {
     expect(indexHtml).toContain("Coming Soon")
   })
 
-  it("writes a _redirects file with at least /pitch", () => {
+  it("does NOT contain the old /pitch path", () => {
+    expect(existsSync(`${SITE_DIST}/pitch`)).toBe(false)
     const redirects = readFileSync(`${SITE_DIST}/_redirects`, "utf-8")
-    expect(redirects).toContain("/pitch")
+    expect(redirects).not.toContain("/pitch")
+  })
+
+  it("writes a _redirects file with workshop SPA fallback", () => {
+    const redirects = readFileSync(`${SITE_DIST}/_redirects`, "utf-8")
+    expect(redirects).toContain("/workshop/*")
+    expect(redirects).not.toContain("/pitch")
   })
 })

@@ -10,7 +10,7 @@
     "dev": "concurrently -k -n host,profile,caseStudies,blog -c blue,green,yellow,cyan \"bun run --cwd apps/host dev\" \"bun run --cwd apps/profile dev\" \"bun run --cwd apps/caseStudies dev\" \"bun run --cwd apps/blog dev\"",
     "build": "concurrently --kill-others-on-fail -n host,profile,caseStudies,blog -c blue,green,yellow,cyan \"bun run --cwd apps/host build\" \"bun run --cwd apps/profile build\" \"bun run --cwd apps/caseStudies build\" \"bun run --cwd apps/blog build\"",
     "check": "biome check .",
-    "typecheck": "tsc --noEmit --project apps/host/tsconfig.json && tsc --noEmit --project apps/profile/tsconfig.json && tsc --noEmit --project apps/blog/tsconfig.json && tsc --noEmit --project apps/caseStudies/tsconfig.json && tsc --noEmit --project router/tsconfig.json && tsc --noEmit --project apps/pitch/tsconfig.json",
+    "typecheck": "tsc --noEmit --project apps/host/tsconfig.json && tsc --noEmit --project apps/profile/tsconfig.json && tsc --noEmit --project apps/blog/tsconfig.json && tsc --noEmit --project apps/caseStudies/tsconfig.json && tsc --noEmit --project router/tsconfig.json && tsc --noEmit --project apps/goalgrid/tsconfig.json",
     "test": "vitest run",
     "format": "biome format --write ."
   },

@@ -45,7 +45,7 @@
   },
   "overrides": [
     {
-      "includes": ["apps/pitch/src/**"],
+      "includes": ["apps/goalgrid/src/**"],
       "linter": {
         "rules": {
           "correctness": {

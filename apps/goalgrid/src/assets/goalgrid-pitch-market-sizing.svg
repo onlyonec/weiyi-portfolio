@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600">
+  <title>GoalGrid Market Sizing — TAM / SAM / SOM</title>
+  <desc>Concentric market rings sizing the opportunity: total family-wellness and kids social-emotional-learning market, the serviceable English-speaking segment, and the three-year beachhead — all illustrative figures to validate.</desc>
+
+  <defs>
+    <style>@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap');
+      .t2 { fill:#94a3b8 }
+      .t1 { fill:#fafafa }
+      .gp { stroke:#1e293b }
+      .bg { fill:#141428 }
+      
+      
+      text { font-family: 'JetBrains Mono', 'SF Mono', 'Cascadia Code', monospace; }
+      .tam { fill:rgba(129,140,248,0.12); stroke:#6366f1 }
+      .sam { fill:rgba(251,191,36,0.14);  stroke:#d97706 }
+      .som { fill:rgba(45,212,191,0.18);  stroke:#2dd4bf }
+      .tamtx { fill:#a5b4fc }
+      .samtx { fill:#fcd34d }
+      .somtx { fill:#5eead4 }
+      .num { fill:#f1f5f9 }
+      .note { fill:#94a3b8 }
+      .tag { fill:#3f331a; stroke:#b45309 }
+      .tagtx { fill:#fcd34d }
+      </style>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1e1e36" stroke-width="0.5" class="gp"/>
+    </pattern>
+  </defs>
+
+  <rect width="960" height="600" fill="#141428" class="bg"/>
+  <rect width="960" height="600" fill="url(#grid)"/>
+
+  <g id="title" aria-label="Title" data-component-type="header">
+    <text x="480" y="54" fill="#0f172a" font-size="24" font-weight="700" text-anchor="middle" class="t1">Big enough to matter, small enough to win</text>
+    <text x="480" y="82" fill="#94a3b8" font-size="15" text-anchor="middle" class="t2">Family wellness + kids social-emotional learning — a market mispriced toward rewards.</text>
+    <g id="illustrative-tag" aria-label="Illustrative sizing tag — to validate" data-component-type="marker">
+      <rect x="716" y="8" width="228" height="22" rx="11" class="tag" stroke-width="1.5"/>
+      <text x="830" y="23" font-size="12" font-weight="700" text-anchor="middle" class="tagtx">illustrative — to validate</text>
+    </g>
+  </g>
+
+  <!-- concentric rounded squares (grid motif), centered ~ x=340 -->
+  <g id="rings" aria-label="Market rings" data-component-type="region">
+    <rect x="110" y="140" width="460" height="420" rx="16" class="tam" stroke-width="2"/>
+    <rect x="180" y="210" width="320" height="290" rx="14" class="sam" stroke-width="2"/>
+    <rect x="250" y="285" width="180" height="160" rx="12" class="som" stroke-width="2.5"/>
+
+    <text x="130" y="172" font-size="15" font-weight="700" class="tamtx">TAM</text>
+    <text x="200" y="242" font-size="15" font-weight="700" class="samtx">SAM</text>
+    <text x="340" y="322" font-size="15" font-weight="700" text-anchor="middle" class="somtx">SOM</text>
+    <text x="340" y="360" font-size="26" font-weight="700" text-anchor="middle" class="num">100K</text>
+    <text x="340" y="382" font-size="12" text-anchor="middle" class="somtx">paying families</text>
+    <text x="340" y="404" font-size="14" font-weight="600" text-anchor="middle" class="num">≈ $8M ARR</text>
+  </g>
+
+  <!-- right-side definitions -->
+  <g id="definitions" aria-label="Market definitions" data-component-type="legend">
+    <g>
+      <rect x="620" y="150" width="16" height="16" rx="3" class="tam" stroke-width="2"/>
+      <text x="646" y="163" font-size="16" font-weight="700" class="tamtx">TAM · ≈ $40B+</text>
+      <text x="646" y="185" font-size="13" class="note">Parenting &amp; family apps + kids SEL</text>
+      <text x="646" y="203" font-size="13" class="note">+ habit &amp; wellness, worldwide.</text>
+    </g>
+    <g>
+      <rect x="620" y="250" width="16" height="16" rx="3" class="sam" stroke-width="2"/>
+      <text x="646" y="263" font-size="16" font-weight="700" class="samtx">SAM · ≈ 45M households</text>
+      <text x="646" y="285" font-size="13" class="note">English-speaking families, kids 8–15,</text>
+      <text x="646" y="303" font-size="13" class="note">already paying for enrichment.</text>
+    </g>
+    <g>
+      <rect x="620" y="350" width="16" height="16" rx="3" class="som" stroke-width="2.5"/>
+      <text x="646" y="363" font-size="16" font-weight="700" class="somtx">SOM · 100K families (3 yr)</text>
+      <text x="646" y="385" font-size="13" class="note">The beachhead we can realistically</text>
+      <text x="646" y="403" font-size="13" class="note">win first — a small, honest slice.</text>
+    </g>
+    
+  </g>
+
+</svg>

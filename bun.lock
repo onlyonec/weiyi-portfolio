@@ -43,19 +43,8 @@
         "@minosense/ui": "*",
       },
     },
-    "apps/host": {
-      "name": "@minosense/host",
-      "version": "0.0.1",
-      "dependencies": {
-        "@minosense/build-config": "*",
-        "@minosense/ui": "*",
-      },
-      "devDependencies": {
-        "@module-federation/enhanced": "^2.5.1",
-      },
-    },
-    "apps/pitch": {
-      "name": "@minosense/pitch",
+    "apps/goalgrid": {
+      "name": "@minosense/goalgrid",
       "version": "0.0.1",
       "dependencies": {
         "gsap": "^3.12.0",
@@ -68,6 +57,17 @@
         "@vitejs/plugin-react": "^4.4.0",
         "typescript": "^5.8.3",
         "vite": "^6.3.0",
+      },
+    },
+    "apps/host": {
+      "name": "@minosense/host",
+      "version": "0.0.1",
+      "dependencies": {
+        "@minosense/build-config": "*",
+        "@minosense/ui": "*",
+      },
+      "devDependencies": {
+        "@module-federation/enhanced": "^2.5.1",
       },
     },
     "apps/profile": {
@@ -311,9 +311,9 @@
 
     "@minosense/case-studies": ["@minosense/case-studies@workspace:apps/caseStudies"],
 
-    "@minosense/host": ["@minosense/host@workspace:apps/host"],
+    "@minosense/goalgrid": ["@minosense/goalgrid@workspace:apps/goalgrid"],
 
-    "@minosense/pitch": ["@minosense/pitch@workspace:apps/pitch"],
+    "@minosense/host": ["@minosense/host@workspace:apps/host"],
 
     "@minosense/profile": ["@minosense/profile@workspace:apps/profile"],
 
