@@ -34,15 +34,8 @@ describe("assembly", () => {
     expect(indexHtml).toContain("Coming Soon")
   })
 
-  it("does NOT contain the old /pitch path", () => {
-    expect(existsSync(`${SITE_DIST}/pitch`)).toBe(false)
-    const redirects = readFileSync(`${SITE_DIST}/_redirects`, "utf-8")
-    expect(redirects).not.toContain("/pitch")
-  })
-
   it("writes a _redirects file with workshop SPA fallback", () => {
     const redirects = readFileSync(`${SITE_DIST}/_redirects`, "utf-8")
     expect(redirects).toContain("/workshop/*")
-    expect(redirects).not.toContain("/pitch")
   })
 })

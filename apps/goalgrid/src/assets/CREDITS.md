@@ -16,7 +16,7 @@
 
 ## Provenance note
 
-Both images were sourced as stock photography for the GoalGrid pitch page.
+Both images were sourced as stock photography for the GoalGrid page.
 Exact source URLs and photographer attribution are not available from the
 metadata embedded in the committed WebP files. If you have provenance
 information for these images, please open an issue or PR to update this file.

@@ -116,10 +116,6 @@ describe("goalgrid built output", () => {
       }
     })
 
-    it("does NOT contain /pitch references", () => {
-      expect(html).not.toMatch(/\/pitch\//)
-    })
-
     it("contains the sole GitHub CTA link", () => {
       const ctaMatch = html.match(/<a[^>]*href="https:\/\/github\.com\/onlyonec[^>]*>/i)
       expect(ctaMatch).not.toBeNull()

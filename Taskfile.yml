@@ -10,6 +10,7 @@ tasks:
       - bun run dev -- --host 0.0.0.0
 
   goalgrid:build:
+    internal: true
     desc: Build GoalGrid for production
     dir: apps/goalgrid
     cmds:

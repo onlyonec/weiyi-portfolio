@@ -1,4 +1,4 @@
-# GoalGrid — investor pitch page
+# GoalGrid
 
 A self-guided, scroll-driven investor narrative for the **GoalGrid** app: the
 research-backed system that helps people score daily effort, sustain it, and
@@ -42,7 +42,7 @@ The clean model is **assertion–evidence**:
 > **Body copy = short narration**, never a paragraph competing with the chart.
 
 **Do we need charts? Yes. Is SVG enough? Yes.** This is a self-paced static
-page ("renders as static assets; not a live pitch-deck engine"), so scroll-revealed
+page ("renders as static assets; not a live slide-deck engine"), so scroll-revealed
 SVGs are exactly the right, lightweight medium — the lunch-and-learn spatial
 canvas exists because that's a live 45-minute talk, a different medium. The
 current problems are execution (off-theme colours, poster chrome, ad-hoc
@@ -208,7 +208,6 @@ task -g ui-screenshot:capture -- \
 
 - `onlyone-notebook: references/features/goalgrid-pitch.md` — design spec & quality bar
 - `onlyone-notebook: references/lunch-and-learn-how-we-use-ai.md` — evidence-based presentation design
-- [Pitch deck design best practices 2026 — OGS Capital](https://ogscapital.com/article/pitch-deck-design-best-practices-2026/)
 - [The 10/20/30 rule — Guy Kawasaki](https://guykawasaki.com/the_102030_rule/)
 - [Alignment in design — UXPin](https://www.uxpin.com/studio/blog/alignment-in-design-making-text-and-visuals-more-appealing/) · [UI grids — UXPin](https://www.uxpin.com/studio/blog/ui-grids-how-to-guide/)
 - [Visual hierarchy](https://ixdf.org/literature/topics/visual-hierarchy) · [Law of proximity — IxDF](https://ixdf.org/literature/topics/law-of-proximity)
