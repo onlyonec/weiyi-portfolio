@@ -31,7 +31,6 @@ if [ -d "$ROOT_DIR/apps/workshop/dist" ]; then
   cp -r "$ROOT_DIR/apps/workshop/dist/"* "$OUTPUT_DIR/workshop/"
 fi
 
-# Write _redirects (no /pitch redirect; /pitch intentionally absent)
 echo "--> Writing _redirects..."
 cat > "$OUTPUT_DIR/_redirects" << 'REDIRECTS'
 # Workshop SPA fallback

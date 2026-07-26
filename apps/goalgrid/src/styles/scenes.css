@@ -150,6 +150,93 @@
   color: var(--text-secondary);
 }
 
+/* === Ask scene — collapsed by default === */
+.ask-scene {
+  transition: min-height var(--duration-slow) var(--ease-out);
+}
+
+.ask-scene--collapsed {
+  min-height: unset;
+  padding: 0;
+  justify-content: center;
+}
+
+.ask-scene--collapsed .scene__inner {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.ask-scene--expanded {
+  min-height: 100vh;
+}
+
+.ask-toggle {
+  all: unset;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 1.5rem 0;
+  color: var(--text-muted);
+  transition: color var(--duration-fast) var(--ease-out);
+}
+
+.ask-toggle:hover {
+  color: var(--text-secondary);
+}
+
+.ask-toggle:focus-visible {
+  outline: 2px solid var(--accent-primary);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+.ask-toggle__line {
+  width: 2rem;
+  height: 2px;
+  background: var(--cell-border);
+  border-radius: 1px;
+  transition: width var(--duration-fast) var(--ease-out);
+}
+
+.ask-toggle:hover .ask-toggle__line {
+  width: 3rem;
+}
+
+.ask-toggle__label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8125rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+.ask-toggle__icon {
+  font-size: 1rem;
+  font-weight: 300;
+  line-height: 1;
+}
+
+.ask-content {
+  animation: ask-fade-in 0.4s var(--ease-out);
+}
+
+@keyframes ask-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 .ask-box {
   margin: var(--space-lg) auto;
   padding: var(--space-lg);

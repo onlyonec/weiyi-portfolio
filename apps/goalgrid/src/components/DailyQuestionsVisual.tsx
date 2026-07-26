@@ -2,12 +2,13 @@
 // Uses deterministic sample data — no random scores or generic motifs.
 
 const SAMPLE_QUESTIONS = [
-  "Did I do my best to stay focused today?",
-  "Did I do my best to build toward my goals?",
-  "Did I do my best to take care of myself?",
-]
+  "Did I do my best to make progress on my goals today?",
+  "Did I do my best to keep trying when things got hard?",
+  "Did I do my best to show up for my family and friends?",
+  "Did I do my best to notice something good today?",
+] as const
 
-const DEMO_SCORES = [7, 8, 6]
+const DEMO_SCORES = [8, 7, 8, 9] as const
 
 const STREAK = 12
 
@@ -16,7 +17,7 @@ export function DailyQuestionsVisual() {
     <div
       className="daily-questions-visual"
       role="img"
-      aria-label="GoalGrid daily check-in: three questions scored 7, 8, and 6 out of 10, with a 12-day streak"
+      aria-label="GoalGrid daily check-in: four questions scored 8, 7, 8, and 9 out of 10, with a 12-day streak"
     >
       <div className="dqv__header">
         <span className="dqv__title">Today's Check-in</span>
